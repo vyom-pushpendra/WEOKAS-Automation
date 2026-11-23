@@ -1,41 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="5" passed="5" failed="0" skipped="0">
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-11-20T17:09:39 IST" name="Default suite" finished-at="2026-11-20T17:10:38 IST" duration-ms="59093">
+  <suite started-at="2026-11-23T11:18:37 IST" name="Default suite" finished-at="2026-11-23T11:20:19 IST" duration-ms="101756">
     <groups>
     </groups>
-    <test started-at="2026-11-20T17:09:39 IST" name="Default test" finished-at="2026-11-20T17:10:38 IST" duration-ms="59093">
-      <class name="vYomTestCases.verifySearchFileterOnProjectListingTest">
-        <test-method is-config="true" signature="setup()[pri:0, instance:vYomTestCases.verifySearchFileterOnProjectListingTest@4116aac9]" started-at="2026-11-20T17:09:39 IST" name="setup" finished-at="2026-11-20T17:09:40 IST" duration-ms="1201" status="PASS">
+    <test started-at="2026-11-23T11:18:37 IST" name="Default test" finished-at="2026-11-23T11:20:19 IST" duration-ms="101756">
+      <class name="vYomTestCases.rolesAndPermissionsTest$LoginTest">
+        <test-method is-config="true" signature="setup()[pri:0, instance:vYomTestCases.rolesAndPermissionsTest$LoginTest@1fa121e2]" started-at="2026-11-23T11:18:37 IST" name="setup" finished-at="2026-11-23T11:18:39 IST" duration-ms="1279" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setup -->
-        <test-method signature="login()[pri:1, instance:vYomTestCases.verifySearchFileterOnProjectListingTest@4116aac9]" started-at="2026-11-20T17:09:40 IST" name="login" finished-at="2026-11-20T17:10:27 IST" duration-ms="46767" status="PASS">
+        <test-method signature="verifyLogin()[pri:1, instance:vYomTestCases.rolesAndPermissionsTest$LoginTest@1fa121e2]" started-at="2026-11-23T11:18:39 IST" name="verifyLogin" finished-at="2026-11-23T11:19:23 IST" duration-ms="44781" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- login -->
-        <test-method signature="verifyProjectList()[pri:2, instance:vYomTestCases.verifySearchFileterOnProjectListingTest@4116aac9]" started-at="2026-11-20T17:10:27 IST" name="verifyProjectList" finished-at="2026-11-20T17:10:37 IST" duration-ms="10202" status="PASS">
+        </test-method> <!-- verifyLogin -->
+        <test-method signature="createUpdateAndDeleteRoleTest()[pri:2, instance:vYomTestCases.rolesAndPermissionsTest$LoginTest@1fa121e2]" started-at="2026-11-23T11:19:23 IST" name="createUpdateAndDeleteRoleTest" finished-at="2026-11-23T11:20:19 IST" duration-ms="55441" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyProjectList -->
-        <test-method signature="verifyValidProjectSearch()[pri:3, instance:vYomTestCases.verifySearchFileterOnProjectListingTest@4116aac9]" started-at="2026-11-20T17:10:37 IST" name="verifyValidProjectSearch" finished-at="2026-11-20T17:10:37 IST" duration-ms="224" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyValidProjectSearch -->
-        <test-method signature="verifyInvalidProjectSearch()[pri:4, instance:vYomTestCases.verifySearchFileterOnProjectListingTest@4116aac9]" started-at="2026-11-20T17:10:37 IST" name="verifyInvalidProjectSearch" finished-at="2026-11-20T17:10:38 IST" duration-ms="223" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyInvalidProjectSearch -->
-        <test-method signature="verifyFilters()[pri:5, instance:vYomTestCases.verifySearchFileterOnProjectListingTest@4116aac9]" started-at="2026-11-20T17:10:38 IST" name="verifyFilters" finished-at="2026-11-20T17:10:38 IST" duration-ms="181" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyFilters -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:vYomTestCases.verifySearchFileterOnProjectListingTest@4116aac9]" started-at="2026-11-20T17:10:38 IST" name="tearDown" finished-at="2026-11-20T17:10:38 IST" duration-ms="225" status="PASS">
+        </test-method> <!-- createUpdateAndDeleteRoleTest -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:vYomTestCases.rolesAndPermissionsTest$LoginTest@1fa121e2]" started-at="2026-11-23T11:20:19 IST" name="tearDown" finished-at="2026-11-23T11:20:19 IST" duration-ms="223" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- vYomTestCases.verifySearchFileterOnProjectListingTest -->
+      </class> <!-- vYomTestCases.rolesAndPermissionsTest$LoginTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>
