@@ -13,112 +13,134 @@ import vYomUtilities.readConfig;
 
 public class rolesAndPermissionsTest {
 
-    public class LoginTest extends BaseClass {
+	public class LoginTest extends BaseClass {
 
-        // ================= LOGIN =================
+		// ================= LOGIN =================
 
-        @Test(priority = 1)
-        public void verifyLogin() throws Exception {
+		@Test(priority = 1)
+		public void verifyLogin() throws Exception {
 
-            readConfig config = new readConfig();
+			readConfig config = new readConfig();
 
-            loginPage login = new loginPage(driver);
+			loginPage login = new loginPage(driver);
 
-            login.enterEmail(config.getEmail());
+			login.enterEmail(config.getEmail());
 
-            login.clickTerms();
+			login.clickTerms();
 
-            login.clickLogin();
+			login.clickLogin();
 
-            Thread.sleep(10000);
+			Thread.sleep(10000);
 
-            String otp = emailOtpReader.getOTP();
+			String otp = emailOtpReader.getOTP();
 
-            login.enterOTP(otp);
+			login.enterOTP(otp);
 
-            Thread.sleep(15000);
+			Thread.sleep(15000);
 
-            login.clickVerify();
+			login.clickVerify();
 
-            Thread.sleep(15000);
+			Thread.sleep(15000);
 
-            System.out.println("Login Successful");
-            
-            
-        }
+			System.out.println("Login Successful");
 
-      
-        
-        
+		}
 
-        // ================= CREATE ROLE =================
+		// ================= CREATE ROLE =================
 
-        @Test(priority = 2)
-        public void createUpdateAndDeleteRoleTest() throws InterruptedException {
+		@Test(priority = 2)
+		public void createUpdateAndDeleteRoleTest() throws InterruptedException {
 
-            rolesAndPermissionsPage roles =
-                    new rolesAndPermissionsPage(driver);
+			rolesAndPermissionsPage roles = new rolesAndPermissionsPage(driver);
 
-            // Open Roles and Permissions
-            roles.roleAndPermissionsListingVerifyPage();
+			// Open Roles and Permissions
+			roles.roleAndPermissionsListingVerifyPage();
 
-            // Click Add New Role
-            roles.clickOnAddNewRoleAndVerifyPage();
+			Thread.sleep(3000);
 
-            // Generate Old Role Name
-            String oldRoleName =
-                    RandomDataUtility.getRandomRoleName();
+			// Click Add New Role
+			roles.clickOnAddNewRoleButton();
 
-            System.out.println("Old Role Name: " + oldRoleName);
+			Thread.sleep(3000);
 
-         // ================= Search Role And Permissions =================
-            roles.enterRoleName(oldRoleName);
+			roles.verifyMandatoryErrorMessages();
 
-            // Select Permission and Save
-            roles.selectPermission();
+			Thread.sleep(3000);
 
-            Assert.assertTrue(
-                    roles.verifySuccessMessage(),
-                    "Role Creation Failed"
-            );
+			roles.clickOnCancelAndAddRole();
 
+			Thread.sleep(3000);
 
-            // ================= UPDATE ROLE =================
+			// Generate Old Role Name
+			String oldRoleName = RandomDataUtility.getRandomRoleName();
 
-            // Search Old Role Name
-            roles.searchRoleName(oldRoleName);
+			Thread.sleep(3000);
 
-            // Generate New Role Name Only Once
-            String newRoleName =
-                    RandomDataUtility.getRandomRoleName();
+			System.out.println("Old Role name and permissions name" + "====== " + oldRoleName);
 
-            System.out.println("New Role Name: " + newRoleName);
+			// ================= Search Role And Permissions =================
 
-            // Edit Role Name
-            roles.edit(newRoleName);
+			System.out.println("Search role and permissons ");
+			roles.enterRoleName(oldRoleName);
 
-            // Update Role
-            roles.clickUpdateRole();
+			Thread.sleep(3000);
 
-            // Verify Update Toast
-            Assert.assertEquals(
-                    roles.verifyRoleUpdatedToast(),
-                    "Role updated successfully"
-            );
+			// Select Permission and Save
 
+			System.out.println("select permissions ");
+			roles.selectPermission();
 
-            // ================= DELETE ROLE =================
+			Thread.sleep(3000);
 
-            // Search Same Updated Role Name
-            roles.searchUpdatedRoleNameAndDelete(newRoleName);
+			Assert.assertTrue(roles.verifySuccessMessage(), "Role Creation Failed");
 
-            // Verify Delete Toast
-            Assert.assertEquals(
-                    roles.verifyRoleDeletedToastmsg(),
-                    "Role deleted successfully"
-            );
+			Thread.sleep(3000);
+			// ================= UPDATE ROLE =================
 
-            System.out.println("Create, Update and Delete Test Passed");
-        }
-    }
+			// Search Old Role Name
+			roles.searchRoleName(oldRoleName);
+
+			Thread.sleep(3000);
+
+			// Generate New Role Name Only Once
+			String newRoleName = RandomDataUtility.getRandomRoleName();
+
+			Thread.sleep(3000);
+
+			System.out.println("create new Role Name" + "=======" + newRoleName);
+
+			// Edit Role Name
+			roles.edit(newRoleName);
+
+			Thread.sleep(3000);
+
+			// Update Role
+			roles.clickUpdateRole();
+
+			Thread.sleep(3000);
+
+			// Verify Update Toast
+			Assert.assertEquals(roles.verifyRoleUpdatedToast(), "Role updated successfully"
+
+			);
+
+			Thread.sleep(3000);
+
+			// ================= DELETE ROLE =================
+
+			// Search Same Updated Role Name
+			roles.searchUpdatedRoleNameAndDelete(newRoleName);
+
+			Thread.sleep(3000);
+
+			// Verify Delete Toast
+			Assert.assertEquals(roles.verifyRoleDeletedToastmsg(), "Role deleted successfully"
+
+			);
+
+			Thread.sleep(3000);
+
+			System.out.println("Create, Update and Delete Test Passed");
+		}
+	}
 }

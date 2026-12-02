@@ -66,7 +66,7 @@ public class rolesAndPermissionsPage {
 		System.out.println("Page Heading: " + heading);
 	}
 
-	public void clickOnAddNewRoleAndVerifyPage() {
+	public void clickOnAddNewRoleButton() {
 
 		wait.waitForClickable(addNewRole).click();
 
@@ -88,7 +88,7 @@ public class rolesAndPermissionsPage {
 		String permissionError = wait.waitForVisibility(permissionsErrorMsg).getText();
 
 		System.out.println("role errormsg"+" "+roleError);
-		System.out.println("permissionError"+" "+permissionError);
+		System.out.println("permission Error msg"+" "+permissionError);
 		
 		
 	}
@@ -218,6 +218,8 @@ public class rolesAndPermissionsPage {
 	public String verifyRoleDeletedToastmsg() throws InterruptedException {
 
 		String toast = wait.waitForVisibility(roleDeletedToast).getText();
+		
+		Thread.sleep(3000);
 			
 		System.out.println("Delete Toast Message: " + toast);
 
@@ -226,10 +228,12 @@ public class rolesAndPermissionsPage {
 
 	// ================= REFRESH METHOD =================
 
-	public void refreshPage() {
+	public void refreshPage() throws InterruptedException {
 
+		Thread.sleep(2000);
+		
 		driver.navigate().refresh();
 
-		System.out.println("Page Refreshed");
+		System.out.println("Page Refreshed"+" "+driver.getCurrentUrl());
 	}
 }
